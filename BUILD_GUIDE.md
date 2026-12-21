@@ -1,15 +1,13 @@
 # Build Guide — MALEO Timestamp (`com.maleo.timestamp`)
 
-## Build Otomatis di GitHub Actions (Tanpa Android Studio)
+## Build Otomatis di GitHub Actions (APK Ringan Siap Instal)
 
-Proyek ini sudah dilengkapi workflow `.github/workflows/android-build.yml` (JDK 17 + Gradle 8.10.2):
+Proyek ini sudah dilengkapi workflow `.github/workflows/android-build.yml` (JDK 17 + Gradle 8.10.2) yang dioptimasi khusus agar ukuran APK sekecil mungkin (R8 full mode + resource shrinking + tanpa library ikon/emulator berlebih):
 
 1. **Sync / Push** perubahan terbaru ke repository GitHub Anda (branch `main` atau `master`).
 2. Buka repository di GitHub, lalu masuk ke tab **Actions**.
-3. Pilih workflow **Build MALEO Timestamp Android APK** (jalan otomatis saat push, atau klik **Run workflow** secara manual).
-4. Setelah proses selesai (centang hijau), scroll ke bagian **Artifacts** di halaman run tersebut:
-   - **`MALEO-Timestamp-Debug-APK`** (`app-debug.apk`): siap langsung diunduh dan diinstal di HP Android.
-   - **`MALEO-Timestamp-Release-Unsigned-APK`** (`app-release-unsigned.apk`): APK release tanpa tanda tangan (perlu ditandatangani dengan keystore sebelum rilis Play Store).
+3. Pilih workflow **Build MALEO Timestamp Android APK** (otomatis jalan saat push, atau klik **Run workflow**).
+4. Setelah selesai (centang hijau), scroll ke bagian **Artifacts** lalu unduh **`MALEO-Timestamp-Lite-APK`** (`app-release.apk`) — ukuran file jauh lebih kecil dan bisa langsung diinstal di HP Android.
 
 ## Prasyarat Lingkungan Lokal (Android Studio)
 - **Android Studio Ladybug (2024.2.1+)** atau lebih baru

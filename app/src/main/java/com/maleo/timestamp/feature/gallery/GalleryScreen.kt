@@ -19,8 +19,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.PictureAsPdf
-import androidx.compose.material.icons.rounded.PlayCircle
+import com.maleo.timestamp.core.ui.icons.MaleoIcons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -127,7 +126,7 @@ fun GalleryScreen(
                 actions = {
                     if (items.any { !it.isVideo }) {
                         IconButton(onClick = { viewModel.exportPdfReport(context, filtered) { statusBanner = it } }) {
-                            Icon(Icons.Rounded.PictureAsPdf, contentDescription = "Export PDF Report", tint = MaleoAccent)
+                            Icon(MaleoIcons.PdfReport, contentDescription = "Export PDF Report", tint = MaleoAccent)
                         }
                     }
                 },
@@ -197,7 +196,7 @@ fun GalleryScreen(
                             )
                             if (media.isVideo) {
                                 Icon(
-                                    Icons.Rounded.PlayCircle,
+                                    MaleoIcons.PlayCircle,
                                     contentDescription = "Video",
                                     tint = Color.White,
                                     modifier = Modifier.align(Alignment.Center)

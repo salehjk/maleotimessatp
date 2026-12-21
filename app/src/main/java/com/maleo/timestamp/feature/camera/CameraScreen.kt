@@ -37,19 +37,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoFixHigh
-import androidx.compose.material.icons.rounded.Cameraswitch
-import androidx.compose.material.icons.rounded.EditLocationAlt
-import androidx.compose.material.icons.rounded.FlashAuto
-import androidx.compose.material.icons.rounded.FlashOff
-import androidx.compose.material.icons.rounded.FlashOn
-import androidx.compose.material.icons.rounded.GridOn
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material.icons.rounded.Timer
+import com.maleo.timestamp.core.ui.icons.MaleoIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -280,9 +270,9 @@ fun CameraScreen(
             IconButton(onClick = { viewModel.cycleFlash() }) {
                 Icon(
                     imageVector = when (settings.flash) {
-                        FlashSetting.AUTO -> Icons.Rounded.FlashAuto
-                        FlashSetting.ON -> Icons.Rounded.FlashOn
-                        FlashSetting.OFF -> Icons.Rounded.FlashOff
+                        FlashSetting.AUTO -> MaleoIcons.FlashAuto
+                        FlashSetting.ON -> MaleoIcons.FlashOn
+                        FlashSetting.OFF -> MaleoIcons.FlashOff
                     },
                     contentDescription = "Flash mode",
                     tint = if (settings.flash == FlashSetting.ON) MaleoAccent else Color.White
@@ -290,27 +280,27 @@ fun CameraScreen(
             }
             IconButton(onClick = { viewModel.cycleTimer() }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Timer, contentDescription = "Timer", tint = if (settings.timerSeconds > 0) MaleoAccent else Color.White)
+                    Icon(MaleoIcons.Timer, contentDescription = "Timer", tint = if (settings.timerSeconds > 0) MaleoAccent else Color.White)
                     if (settings.timerSeconds > 0) {
                         Text("${settings.timerSeconds}s", color = MaleoAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
             IconButton(onClick = { viewModel.toggleGrid() }) {
-                Icon(Icons.Rounded.GridOn, contentDescription = "Grid", tint = if (settings.showGrid) MaleoPrimary else Color.White)
+                Icon(MaleoIcons.GridOn, contentDescription = "Grid", tint = if (settings.showGrid) MaleoPrimary else Color.White)
             }
             IconButton(onClick = {
                 draftLocationName = watermark.customLocationName
                 showLocationDialog = true
             }) {
                 Icon(
-                    Icons.Rounded.EditLocationAlt,
+                    MaleoIcons.EditLocation,
                     contentDescription = "Edit location name",
                     tint = if (watermark.customLocationName.isNotBlank()) MaleoAccent else Color.White
                 )
             }
             IconButton(onClick = onOpenWatermark) {
-                Icon(Icons.Rounded.AutoFixHigh, contentDescription = "Watermark editor", tint = MaleoAccent)
+                Icon(MaleoIcons.WatermarkSpark, contentDescription = "Watermark editor", tint = MaleoAccent)
             }
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = Color.White)
@@ -402,7 +392,7 @@ fun CameraScreen(
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
-                        Icon(Icons.Rounded.PhotoLibrary, contentDescription = "Gallery", tint = Color.White)
+                        Icon(MaleoIcons.PhotoLibrary, contentDescription = "Gallery", tint = Color.White)
                     }
                 }
 
@@ -466,7 +456,7 @@ fun CameraScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     if (uiState.isRecordingVideo) {
-                        Icon(Icons.Rounded.Stop, contentDescription = "Stop recording", tint = Color.White, modifier = Modifier.size(30.dp))
+                        Icon(MaleoIcons.Stop, contentDescription = "Stop recording", tint = Color.White, modifier = Modifier.size(30.dp))
                     }
                 }
 
@@ -479,7 +469,7 @@ fun CameraScreen(
                         modifier = Modifier.size(52.dp).clip(CircleShape).background(MaleoSurface)
                     ) {
                         Icon(
-                            if (uiState.isVideoPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+                            if (uiState.isVideoPaused) Icons.Rounded.PlayArrow else MaleoIcons.Pause,
                             contentDescription = "Pause or resume video",
                             tint = Color.White
                         )
@@ -489,7 +479,7 @@ fun CameraScreen(
                         onClick = { viewModel.toggleCameraLens() },
                         modifier = Modifier.size(52.dp).clip(CircleShape).background(MaleoSurface)
                     ) {
-                        Icon(Icons.Rounded.Cameraswitch, contentDescription = "Switch camera", tint = Color.White)
+                        Icon(MaleoIcons.CameraSwitch, contentDescription = "Switch camera", tint = Color.White)
                     }
                 }
             }

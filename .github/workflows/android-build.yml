@@ -9,7 +9,7 @@ on:
 
 jobs:
   android-build:
-    name: Test & Build Android APK
+    name: Test & Build Lite Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -30,22 +30,20 @@ jobs:
       - name: Run Android Unit Tests
         run: gradle testDebugUnitTest --stacktrace
 
-      - name: Build Debug APK (Ready to Install)
-        run: gradle assembleDebug --stacktrace
-
-      - name: Build Release APK (Unsigned)
+      - name: Build Lite Installable APK (R8 Minified + Resource Shrunk)
         run: gradle assembleRelease --stacktrace
 
-      - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MALEO-Timestamp-Debug-APK
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+      - name: Report APK Size
+        run: |
+          APK_FILE=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          SIZE_HR=$(du -h "$APK_FILE" | cut -f1)
+          echo "### MALEO Timestamp Lite APK Ready" >> "$GITHUB_STEP_SUMMARY"
+          echo "- File: \`$(basename "$APK_FILE")\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Size: **$SIZE_HR**" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload Release Unsigned APK Artifact
+      - name: Upload Lite APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MALEO-Timestamp-Release-Unsigned-APK
+          name: MALEO-Timestamp-Lite-APK
           path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: warn
+          if-no-files-found: error
