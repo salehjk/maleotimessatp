@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.66"
+        android:scaleY="0.66">
+        <!-- Camera Lens Outer Ring -->
+        <path
+            android:pathData="M 322,556 a 292,292 0 1,0 584,0 a 292,292 0 1,0 -584,0"
+            android:fillColor="#3987FF" />
+        <!-- Deep Navy Optical Cavity -->
+        <path
+            android:pathData="M 390,556 a 224,224 0 1,0 448,0 a 224,224 0 1,0 -448,0"
+            android:fillColor="#06142E" />
+        <!-- Timestamp Cardinal Indices -->
+        <path
+            android:pathData="M 614 360 L 614 386 M 810 556 L 784 556 M 614 752 L 614 726 M 418 556 L 444 556"
+            android:strokeColor="#E2E8F0"
+            android:strokeWidth="18"
+            android:strokeLineCap="round" />
+        <!-- Timestamp Clock Hands (02:00) -->
+        <path
+            android:pathData="M 614 556 L 614 428"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="22"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M 614 556 L 693.67 510"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="24"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M 588,556 a 26,26 0 1,0 52,0 a 26,26 0 1,0 -52,0"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M 604,556 a 10,10 0 1,0 20,0 a 10,10 0 1,0 -20,0"
+            android:fillColor="#0B2D6E" />
+        <!-- Sulawesi Maleo Golden Crest -->
+        <path
+            android:pathData="M 326 232 C 378 182 396 132 352 108 C 438 68 552 80 618 156 C 648 190 668 238 682 292 C 612 246 534 214 446 212 C 402 211 360 218 326 232 Z"
+            android:fillColor="#FFB52E" />
+        <!-- Maleo Charcoal Head & Neck -->
+        <path
+            android:pathData="M 326 232 C 432 196 554 212 674 296 C 642 324 596 332 544 336 C 444 358 378 424 374 508 C 370 588 438 634 448 712 C 454 772 414 840 342 878 C 362 832 364 786 344 736 C 258 680 206 592 212 480 C 218 366 260 274 326 232 Z"
+            android:fillColor="#1B2333" />
+        <!-- Maleo Sculpted Wing -->
+        <path
+            android:pathData="M 264 542 C 198 580 162 648 168 726 C 174 798 238 846 318 844 C 378 842 430 792 438 728 C 446 670 406 614 356 576 C 328 554 296 538 264 542 Z"
+            android:fillColor="#131B2B" />
+        <!-- Maleo Golden S-Curve Chest -->
+        <path
+            android:pathData="M 632 330 C 528 332 442 380 404 452 C 370 516 394 576 444 630 C 494 684 510 748 468 814 C 434 868 370 894 316 898 C 380 866 420 818 424 760 C 428 704 382 656 346 600 C 308 542 320 454 380 396 C 438 340 536 314 632 330 Z"
+            android:fillColor="#FF9E00" />
+        <!-- Sculpted Silver Beak -->
+        <path
+            android:pathData="M 534 318 C 598 286 678 286 734 326 C 756 342 772 362 782 386 C 726 350 648 328 564 326 C 552 326 542 323 534 318 Z"
+            android:fillColor="#E2E8F0" />
+        <!-- Expressive Maleo Eye -->
+        <path
+            android:pathData="M 484,282 a 30,30 0 1,0 60,0 a 30,30 0 1,0 -60,0"
+            android:fillColor="#060B16" />
+        <path
+            android:pathData="M 497,274 a 10,10 0 1,0 20,0 a 10,10 0 1,0 -20,0"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MALEO Timestamp</string>
+    <string name="app_slogan">Capture the Moment. Keep the Proof.</string>
+    <string name="permission_camera_rationale">MALEO Timestamp requires camera access to capture photos and videos with embedded timestamps.</string>
+    <string name="permission_location_rationale">Location access is optional and used locally on your device to stamp coordinates and address information. Photos and GPS data are never uploaded automatically.</string>
+    <string name="permission_audio_rationale">Microphone access is optional and used only when recording video with audio.</string>
+    <string name="timestamp_disclaimer">Timestamps are generated from your device clock for documentation purposes and are not tamper-proof forensic evidence.</string>
+</resources>

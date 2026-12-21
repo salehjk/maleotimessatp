@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="maleo_background_light">#F7FAFF</color>
+    <color name="maleo_surface_light">#FFFFFF</color>
+    <color name="maleo_text_primary_light">#0F172A</color>
+    <color name="maleo_text_secondary_light">#475569</color>
+    <color name="maleo_background">#101522</color>
+    <color name="maleo_surface">#1B2333</color>
+    <color name="maleo_primary">#3987FF</color>
+    <color name="maleo_text_primary">#FFFFFF</color>
+    <color name="maleo_text_secondary">#AAB4C5</color>
+    <color name="maleo_success">#35C98A</color>
+    <color name="maleo_accent">#FFB52E</color>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MaleoTimestamp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/maleo_background_light</item>
+        <item name="android:navigationBarColor">@color/maleo_surface_light</item>
+        <item name="android:windowBackground">@color/maleo_background_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.MaleoTimestamp.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/maleo_background_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.MaleoTimestamp</item>
+    </style>
+</resources>

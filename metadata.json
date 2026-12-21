@@ -1,0 +1,6 @@
+{
+  "name": "Maleo Icon Studio",
+  "description": "Minimalist geometric app icon studio and transparent asset exporter for a Sulawesi Maleo timestamp camera Android application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
