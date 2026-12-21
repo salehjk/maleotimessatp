@@ -46,9 +46,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maleo.timestamp.core.timestamp.TimestampFormatter
 import com.maleo.timestamp.core.ui.theme.MaleoAccent
-import com.maleo.timestamp.core.ui.theme.MaleoBackground
 import com.maleo.timestamp.core.ui.theme.MaleoPrimary
-import com.maleo.timestamp.core.ui.theme.MaleoSurface
 import com.maleo.timestamp.data.preferences.MaleoPreferencesRepository
 import com.maleo.timestamp.domain.model.DateFormatOption
 import com.maleo.timestamp.domain.model.GpsDisplayMode
@@ -99,17 +97,19 @@ fun WatermarkEditorScreen(
         uri?.let { viewModel.update { c -> c.copy(customLogoUri = it.toString()) } }
     }
 
+    val colors = androidx.compose.material3.MaterialTheme.colorScheme
+
     Scaffold(
-        containerColor = MaleoBackground,
+        containerColor = colors.background,
         topBar = {
             TopAppBar(
-                title = { Text("Watermark Studio", color = Color.White, fontWeight = FontWeight.SemiBold) },
+                title = { Text("Watermark Studio", color = colors.onSurface, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = colors.onSurface)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaleoSurface)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surface)
             )
         }
     ) { padding ->
@@ -126,7 +126,7 @@ fun WatermarkEditorScreen(
                         .fillMaxWidth()
                         .height(180.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0xFF0A1220))
+                        .background(Color(0xFF388BFF))
                         .padding(16.dp),
                     contentAlignment = when (config.position) {
                         WatermarkPosition.TOP_LEFT -> Alignment.TopStart
@@ -155,37 +155,46 @@ fun WatermarkEditorScreen(
                             }
                         }
                     } else {
-                        Text("Watermark Disabled", color = Color(0xFFAAB4C5), modifier = Modifier.align(Alignment.Center))
+                        Text("Watermark Disabled", color = Color.White, modifier = Modifier.align(Alignment.Center))
                     }
                 }
             }
 
             item {
                 Row(
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaleoSurface).padding(14.dp),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface).padding(14.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Enable Watermark", color = Color.White, fontWeight = FontWeight.Medium)
+                    Text("Enable Watermark", color = colors.onSurface, fontWeight = FontWeight.Medium)
                     Switch(checked = config.enabled, onCheckedChange = { v -> viewModel.update { it.copy(enabled = v) } })
                 }
             }
 
             item {
-                Text("10 Free Templates", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text("10 Free Templates", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 8.dp)) {
                     items(WatermarkTemplate.entries) { tpl ->
                         val active = config.template == tpl
                         Column(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(14.dp))
-                                .background(if (active) MaleoPrimary else MaleoSurface)
-                                .border(1.dp, if (active) MaleoAccent else Color.Transparent, RoundedCornerShape(14.dp))
+                                .background(if (active) MaleoPrimary else colors.surface)
+                                .border(1.dp, if (active) MaleoAccent else colors.outline, RoundedCornerShape(14.dp))
                                 .clickable { viewModel.applyTemplate(tpl) }
                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                         ) {
-                            Text(tpl.displayName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Text(tpl.defaultPosition.label, color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(
+                                tpl.displayName,
+                                color = if (active) Color.White else colors.onSurface,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp
+                            )
+                            Text(
+                                tpl.defaultPosition.label,
+                                color = if (active) Color.White.copy(alpha = 0.85f) else colors.onSurfaceVariant,
+                                fontSize = 11.sp
+                            )
                         }
                     }
                 }
@@ -225,16 +234,18 @@ fun WatermarkEditorScreen(
             }
 
             item {
-                Text("Date Format", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text("Date Format", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
                     items(DateFormatOption.entries) { opt ->
+                        val selected = config.dateFormat == opt
                         Text(
                             opt.label,
-                            color = Color.White,
+                            color = if (selected) Color.White else colors.onSurface,
                             fontSize = 12.sp,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (config.dateFormat == opt) MaleoPrimary else MaleoSurface)
+                                .background(if (selected) MaleoPrimary else colors.surface)
+                                .border(1.dp, if (selected) MaleoPrimary else colors.outline, RoundedCornerShape(10.dp))
                                 .clickable { viewModel.update { it.copy(dateFormat = opt) } }
                                 .padding(horizontal = 12.dp, vertical = 8.dp)
                         )
@@ -243,16 +254,18 @@ fun WatermarkEditorScreen(
             }
 
             item {
-                Text("GPS Display Mode", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text("GPS Display Mode", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
                     items(GpsDisplayMode.entries) { mode ->
+                        val selected = config.gpsMode == mode
                         Text(
                             mode.label,
-                            color = Color.White,
+                            color = if (selected) Color.White else colors.onSurface,
                             fontSize = 12.sp,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (config.gpsMode == mode) MaleoPrimary else MaleoSurface)
+                                .background(if (selected) MaleoPrimary else colors.surface)
+                                .border(1.dp, if (selected) MaleoPrimary else colors.outline, RoundedCornerShape(10.dp))
                                 .clickable { viewModel.update { it.copy(gpsMode = mode) } }
                                 .padding(horizontal = 12.dp, vertical = 8.dp)
                         )
@@ -261,16 +274,19 @@ fun WatermarkEditorScreen(
             }
 
             item {
-                Text("Watermark Position", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text("Watermark Position", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
                     items(WatermarkPosition.entries) { pos ->
+                        val selected = config.position == pos
                         Text(
                             pos.label,
-                            color = Color.White,
+                            color = if (selected) Color(0xFF0F172A) else colors.onSurface,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                             fontSize = 12.sp,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (config.position == pos) MaleoAccent else MaleoSurface)
+                                .background(if (selected) MaleoAccent else colors.surface)
+                                .border(1.dp, if (selected) MaleoAccent else colors.outline, RoundedCornerShape(10.dp))
                                 .clickable { viewModel.update { it.copy(position = pos) } }
                                 .padding(horizontal = 12.dp, vertical = 8.dp)
                         )
@@ -279,14 +295,21 @@ fun WatermarkEditorScreen(
             }
 
             item {
-                Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaleoSurface).padding(14.dp)) {
-                    Text("Text Size: ${config.textSizeSp.toInt()}sp", color = Color.White, fontSize = 13.sp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colors.surface)
+                        .border(1.dp, colors.outline, RoundedCornerShape(14.dp))
+                        .padding(14.dp)
+                ) {
+                    Text("Text Size: ${config.textSizeSp.toInt()}sp", color = colors.onSurface, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     Slider(
                         value = config.textSizeSp,
                         onValueChange = { s -> viewModel.update { it.copy(textSizeSp = s) } },
                         valueRange = 11f..24f
                     )
-                    Text("Opacity: ${(config.opacity * 100).toInt()}%", color = Color.White, fontSize = 13.sp)
+                    Text("Opacity: ${(config.opacity * 100).toInt()}%", color = colors.onSurface, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     Slider(
                         value = config.opacity,
                         onValueChange = { o -> viewModel.update { it.copy(opacity = o) } },

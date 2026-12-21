@@ -94,14 +94,16 @@ fun PhotoDetailScreen(
     var noteDraft by remember(item?.id) { mutableStateOf(item?.quickNote ?: "") }
     var showOriginal by remember { mutableStateOf(false) }
 
+    val colors = androidx.compose.material3.MaterialTheme.colorScheme
+
     Scaffold(
-        containerColor = MaleoBackground,
+        containerColor = colors.background,
         topBar = {
             TopAppBar(
-                title = { Text(item?.displayName ?: "Media Detail", color = Color.White, fontSize = 15.sp) },
+                title = { Text(item?.displayName ?: "Media Detail", color = colors.onSurface, fontSize = 15.sp) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = colors.onSurface)
                     }
                 },
                 actions = {
@@ -110,14 +112,14 @@ fun PhotoDetailScreen(
                             val intent = viewModel.mediaStoreRepository.buildShareIntent(item.mediaStoreUri, item.isVideo)
                             context.startActivity(Intent.createChooser(intent, "Share via"))
                         }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Share", tint = Color.White)
+                            Icon(Icons.Rounded.Share, contentDescription = "Share", tint = colors.onSurface)
                         }
                         IconButton(onClick = { viewModel.delete(item, onBack) }) {
                             Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = Color(0xFFEF4444))
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaleoSurface)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surface)
             )
         }
     ) { padding ->
@@ -151,18 +153,18 @@ fun PhotoDetailScreen(
             }
 
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaleoSurface).padding(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface).padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text("Photo Information", color = Color.White, fontWeight = FontWeight.Bold)
-                Text("Timestamp: ${item.formattedTimestamp}", color = Color(0xFFAAB4C5), fontSize = 13.sp)
-                Text("Resolution: ${item.width} × ${item.height}", color = Color(0xFFAAB4C5), fontSize = 13.sp)
-                Text("Size: ${(item.sizeBytes / 1024)} KB", color = Color(0xFFAAB4C5), fontSize = 13.sp)
+                Text("Photo Information", color = colors.onSurface, fontWeight = FontWeight.Bold)
+                Text("Timestamp: ${item.formattedTimestamp}", color = colors.onSurfaceVariant, fontSize = 13.sp)
+                Text("Resolution: ${item.width} × ${item.height}", color = colors.onSurfaceVariant, fontSize = 13.sp)
+                Text("Size: ${(item.sizeBytes / 1024)} KB", color = colors.onSurfaceVariant, fontSize = 13.sp)
                 if (item.latitude != null && item.longitude != null) {
-                    Text("GPS: ${item.latitude}, ${item.longitude}", color = Color(0xFF35C98A), fontSize = 13.sp)
+                    Text("GPS: ${item.latitude}, ${item.longitude}", color = Color(0xFF10B981), fontSize = 13.sp)
                 }
                 item.addressSummary?.let {
-                    Text("Location: $it", color = Color(0xFFAAB4C5), fontSize = 13.sp)
+                    Text("Location: $it", color = colors.onSurfaceVariant, fontSize = 13.sp)
                 }
             }
 

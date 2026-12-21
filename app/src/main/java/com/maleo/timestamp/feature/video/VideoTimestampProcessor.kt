@@ -14,6 +14,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BitmapOverlay
 import androidx.media3.effect.OverlayEffect
+import androidx.media3.effect.TextureOverlay
+import com.google.common.collect.ImmutableList
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
@@ -67,7 +69,9 @@ class VideoTimestampProcessor(private val context: Context) {
             }
         }
 
-        val videoEffects = listOf<Effect>(OverlayEffect(listOf(timestampOverlay)))
+        val videoEffects = listOf<Effect>(
+            OverlayEffect(ImmutableList.of<TextureOverlay>(timestampOverlay))
+        )
         val editedMediaItem = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(rawVideoFile)))
             .setEffects(Effects(emptyList(), videoEffects))
             .build()

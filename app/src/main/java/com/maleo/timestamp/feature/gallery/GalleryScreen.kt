@@ -112,14 +112,16 @@ fun GalleryScreen(
         else base.sortedBy { it.shutterEpochMillis }
     }
 
+    val colors = androidx.compose.material3.MaterialTheme.colorScheme
+
     Scaffold(
-        containerColor = MaleoBackground,
+        containerColor = colors.background,
         topBar = {
             TopAppBar(
-                title = { Text("MALEO Gallery", color = Color.White, fontWeight = FontWeight.SemiBold) },
+                title = { Text("MALEO Gallery", color = colors.onSurface, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = colors.onSurface)
                     }
                 },
                 actions = {
@@ -129,7 +131,7 @@ fun GalleryScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaleoSurface)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surface)
             )
         }
     ) { padding ->
@@ -141,14 +143,15 @@ fun GalleryScreen(
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("ALL", "PHOTO", "VIDEO").forEach { tab ->
+                        val active = filter == tab
                         Text(
                             tab,
-                            color = Color.White,
+                            color = if (active) Color.White else colors.onSurface,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (filter == tab) MaleoPrimary else MaleoSurface)
+                                .background(if (active) MaleoPrimary else colors.surface)
                                 .clickable { filter = tab }
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         )
@@ -156,7 +159,7 @@ fun GalleryScreen(
                 }
                 Text(
                     if (sortNewest) "Newest" else "Oldest",
-                    color = MaleoAccent,
+                    color = MaleoPrimary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clickable { sortNewest = !sortNewest }
@@ -164,12 +167,12 @@ fun GalleryScreen(
             }
 
             statusBanner?.let {
-                Text(it, color = Color(0xFF35C98A), fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                Text(it, color = Color(0xFF10B981), fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             }
 
             if (filtered.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No stamped photos or videos yet.", color = Color(0xFFAAB4C5))
+                    Text("No stamped photos or videos yet.", color = colors.onSurfaceVariant)
                 }
             } else {
                 LazyVerticalGrid(
@@ -183,7 +186,7 @@ fun GalleryScreen(
                             modifier = Modifier
                                 .aspectRatio(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(MaleoSurface)
+                                .background(colors.surface)
                                 .clickable { onOpenDetail(media.id) }
                         ) {
                             AsyncImage(
