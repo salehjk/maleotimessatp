@@ -24,10 +24,7 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
-    }
-
-    androidResources {
-        localeFilters += listOf("en", "in")
+        resourceConfigurations += listOf("en", "in")
     }
 
     buildTypes {
@@ -89,7 +86,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.navigation.compose)
 
     // CameraX

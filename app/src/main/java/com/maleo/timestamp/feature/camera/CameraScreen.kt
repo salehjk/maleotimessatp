@@ -36,9 +36,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Settings
 import com.maleo.timestamp.core.ui.icons.MaleoIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -303,7 +300,7 @@ fun CameraScreen(
                 Icon(MaleoIcons.WatermarkSpark, contentDescription = "Watermark editor", tint = MaleoAccent)
             }
             IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = Color.White)
+                Icon(MaleoIcons.Settings, contentDescription = "Settings", tint = Color.White)
             }
         }
 
@@ -469,7 +466,7 @@ fun CameraScreen(
                         modifier = Modifier.size(52.dp).clip(CircleShape).background(MaleoSurface)
                     ) {
                         Icon(
-                            if (uiState.isVideoPaused) Icons.Rounded.PlayArrow else MaleoIcons.Pause,
+                            if (uiState.isVideoPaused) MaleoIcons.PlayArrow else MaleoIcons.Pause,
                             contentDescription = "Pause or resume video",
                             tint = Color.White
                         )

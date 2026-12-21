@@ -13,10 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Share
+import com.maleo.timestamp.core.ui.icons.MaleoIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -103,7 +100,7 @@ fun PhotoDetailScreen(
                 title = { Text(item?.displayName ?: "Media Detail", color = colors.onSurface, fontSize = 15.sp) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = colors.onSurface)
+                        Icon(MaleoIcons.ArrowBack, contentDescription = "Back", tint = colors.onSurface)
                     }
                 },
                 actions = {
@@ -112,10 +109,10 @@ fun PhotoDetailScreen(
                             val intent = viewModel.mediaStoreRepository.buildShareIntent(item.mediaStoreUri, item.isVideo)
                             context.startActivity(Intent.createChooser(intent, "Share via"))
                         }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Share", tint = colors.onSurface)
+                            Icon(MaleoIcons.Share, contentDescription = "Share", tint = colors.onSurface)
                         }
                         IconButton(onClick = { viewModel.delete(item, onBack) }) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = Color(0xFFEF4444))
+                            Icon(MaleoIcons.Delete, contentDescription = "Delete", tint = Color(0xFFEF4444))
                         }
                     }
                 },
