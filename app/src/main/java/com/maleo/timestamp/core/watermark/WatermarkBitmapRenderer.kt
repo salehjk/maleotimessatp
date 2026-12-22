@@ -20,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.InputStream
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
@@ -42,7 +43,7 @@ object WatermarkBitmapRenderer {
         if (lines.isEmpty()) return@withContext mutable
 
         val canvas = Canvas(mutable)
-        val scale = max(mutable.width, mutable.height) / 1080f
+        val scale = min(mutable.width, mutable.height) / 1080f
         val primaryFontSize = config.textSizeSp * 2.15f * scale
         val secondaryFontSize = primaryFontSize * 0.78f
         val pad = config.paddingDp * 1.8f * scale
@@ -100,15 +101,17 @@ object WatermarkBitmapRenderer {
         val boxWidth = maxTextWidth + pad * 2f + logoSize + logoGap
         val boxHeight = max(totalTextHeight, logoSize.toFloat()) + pad * 2f
 
-        val boxLeft = when (config.position) {
+        val rawBoxLeft = when (config.position) {
             WatermarkPosition.TOP_LEFT, WatermarkPosition.BOTTOM_LEFT -> margin
             WatermarkPosition.TOP_CENTER, WatermarkPosition.BOTTOM_CENTER -> (mutable.width - boxWidth) / 2f
             WatermarkPosition.TOP_RIGHT, WatermarkPosition.BOTTOM_RIGHT -> mutable.width - boxWidth - margin
         }
-        val boxTop = when (config.position) {
+        val rawBoxTop = when (config.position) {
             WatermarkPosition.TOP_LEFT, WatermarkPosition.TOP_CENTER, WatermarkPosition.TOP_RIGHT -> margin
             WatermarkPosition.BOTTOM_LEFT, WatermarkPosition.BOTTOM_CENTER, WatermarkPosition.BOTTOM_RIGHT -> mutable.height - boxHeight - margin
         }
+        val boxLeft = rawBoxLeft.coerceIn(margin, (mutable.width - boxWidth - margin).coerceAtLeast(margin))
+        val boxTop = rawBoxTop.coerceIn(margin, (mutable.height - boxHeight - margin).coerceAtLeast(margin))
 
         val rect = RectF(boxLeft, boxTop, boxLeft + boxWidth, boxTop + boxHeight)
         val cornerRadius = 16f * scale

@@ -26,8 +26,9 @@
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
             android:exported="true"
+            android:screenOrientation="fullUser"
             android:theme="@style/Theme.MaleoTimestamp.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
